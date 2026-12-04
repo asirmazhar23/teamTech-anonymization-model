@@ -1,13 +1,13 @@
 from ultralytics import YOLO
 import cv2
-
-VIDEO_PATH = r"yourVideoInput.mp4"
+#copy the video you want to anonymize as a path
+VIDEO_PATH = r"yourVideoPath.mp4"
 TARGET_FPS = 8
 
 cap = cv2.VideoCapture(VIDEO_PATH)
 
 facemodel = YOLO('yolo11n.pt')
-print(facemodel.names)
+#print(facemodel.names) (for class names)
 
 # Work out how many frames to skip to get down to TARGET_FPS.
 # 30 FPS video at TARGET_FPS 10 -> keep 1 frame out of every 3
